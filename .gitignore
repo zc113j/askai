@@ -1,0 +1,35 @@
+# ---- 编译产物 (都在 ../askai-execute, 这里本不该出现, 防御性忽略) ----
+build/
+build-cmake/
+build-legacy/
+dist/
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.so
+*.so.*
+*.dylib
+*.exe
+*.pdb
+*.ilk
+
+# ---- Python (历史遗留: 本项目已改为纯 C, 此段仅为防止误提交) ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# ---- 运行时生成 ----
+config.ini
+*.log

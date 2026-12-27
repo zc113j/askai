@@ -1,0 +1,133 @@
+askai / askai-execute 目录约定
+==============================
+
+本项目把源码和编译产物分开存放:
+
+  D:\work\
+    askai\            源码 (只读, 不含任何产物)
+    askai-execute\    编译产物
+
+
+askai (源码)
+------------
+
+只放手写的源文件，不含 .dll / .so / .o / .exe。
+
+  askai/
+    CMakeLists.txt      构建入口
+    VERSION             版本号单一来源
+    README              项目说明
+    DIRECTORIES         本文件
+    LICENSE             GPL-3.0 全文
+    c/                  全部 C 源码
+      askaid.c          主程序: 路由 / RPC 分发 / 对话循环
+      http.h/.c         HTTP 服务器 + WebSocket 升级
+      ws.h/.c           WebSocket 帧编解码 + SHA1/Base64
+      net.h/.c          TCP 客户端 + WS 客户端 (连 CDP)
+      cdp.h/.c          CDP 自动化
+      tools.h/.c        工具协议 (识别头/识别尾)
+      session.h/.c      会话状态 + 配置持久化
+      platform.h/.c     平台抽象 (Windows)
+      askai_core.h/.c   内核 ABI 入口 + 命令分发
+      json.h/.c         极简 JSON
+      proc.h/.c         shell 执行
+      dirdiff.h/.c      目录比对
+      screenshot.h/.cpp 截图 (GDI+ 需 C++)
+      selftest.c        26 项自检
+    web/                前端源码 (编译时嵌入 exe)
+      index.html
+      app.js
+      style.css
+    tools/              构建期工具 (不参与运行时)
+      embed_web.py      把 web/ 转成 C 字节数组 (优先)
+      embed_web.ps1     同上, 没有 Python 时的备用
+
+  前端不使用任何第三方图标或图片素材 (品牌区只有文字)。
+
+  整个后端是纯 C，运行时不需要 Python / PowerShell。
+  tools/ 下的脚本只在编译时跑一次。
+
+
+askai-execute (产物)
+--------------------
+
+构建输出。
+
+  askai-execute/
+    askaid.exe            主程序 (单文件, 前端已嵌入)
+    askai_core.dll        内核动态库 (对外提供 C ABI, askaid 不依赖它)
+    askai_selftest.exe    自检程序
+    dist/                 打包好的发行版
+    cmake-build/          CMake 中间文件、对象、生成的头文件
+
+  cmake-build/ 是构建缓存，删掉不影响运行，下次构建会重新生成。
+
+  注：本项目仅供维护者编译，普通用户下载发行版直接用即可。
+  官方只发布 Windows 包；源码在 Linux 上同样可编译运行。
+
+
+如何构建 (仅维护者)
+-------------------
+
+Windows 需要 MinGW-w64 (GCC 16.x)，Linux 需要 gcc + cmake。
+
+源码目录不动，产物全部落到 askai-execute:
+
+  set gcc=D:\software\gcc16\mingw64\bin
+
+  配置 (源码 -> 构建目录):
+    %gcc%\cmake.exe -S D:\work\askai -B D:\work\askai-execute\cmake-build
+        -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+        -DCMAKE_C_COMPILER=%gcc%\gcc.exe
+        -DCMAKE_CXX_COMPILER=%gcc%\g++.exe
+
+  构建:
+    %gcc%\cmake.exe --build D:\work\askai-execute\cmake-build -j 4
+
+  把产物放到 execute 根目录:
+    copy /Y D:\work\askai-execute\cmake-build\askaid.exe           D:\work\askai-execute\
+    copy /Y D:\work\askai-execute\cmake-build\askai_core.dll       D:\work\askai-execute\
+    copy /Y D:\work\askai-execute\cmake-build\askai_selftest.exe   D:\work\askai-execute\
+
+Linux 上同理 (产物名不带 .exe, 库是 libaskai_core.so):
+
+  cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+  cmake --build build -j
+
+  构建时会把 web/ 转成 C 数组嵌进可执行文件:
+    - 有 Python3 就用 tools/embed_web.py
+    - 没有就用 tools/embed_web.ps1 (仅 Windows)
+    - 两者都没有则跳过, 此时程序需要同目录的 web/ 才能跑
+  生成的头文件在 <build>/generated/askai_embed_web.h。
+
+  改了 web/ 下的文件, 重新构建即可, 不需要手动跑转换脚本。
+
+
+运行
+----
+
+askaid.exe 是单文件程序，前端已嵌入，直接跑即可:
+
+  cd /d D:\work\askai-execute
+  askaid.exe
+
+改了 web/ 但不想重新编译时，可以让它读磁盘上的前端:
+
+  askaid.exe --web D:\work\askai\web
+
+浏览器打开终端打印的地址 (默认 http://127.0.0.1:8765/)。
+
+
+HTTP 和 WebSocket 端口
+----------------------
+
+共用一个端口。/ws 路径走 Upgrade，其它路径走普通 HTTP。
+只占用一个端口，不存在「8765 被占、8766 空闲」这种半开状态。
+
+
+清理
+----
+
+需要完全重建时，只删 askai-execute\cmake-build，源码目录不受影响:
+
+  rmdir /s /q D:\work\askai-execute\cmake-build
