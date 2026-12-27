@@ -1,6 +1,6 @@
 askai / askai-execute 目录约定
-# Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
 ==============================
+# Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
 
 本项目把源码和编译产物分开存放:
 
@@ -17,7 +17,7 @@ askai (源码)
   askai/
     CMakeLists.txt      构建入口
     VERSION             版本号单一来源
-    README              项目说明
+    README.md           项目说明
     DIRECTORIES         本文件
     LICENSE             GPL-3.0 全文
     c/                  全部 C 源码
