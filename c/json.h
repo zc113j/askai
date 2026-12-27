@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * json.h - 极简 JSON 解析/生成器 (C99, 无第三方依赖)
  *
  * 只覆盖 askai 需要的子集:

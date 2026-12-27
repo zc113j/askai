@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * selftest.c - C 内核自检程序
  *
  * 跨平台: 只用 platform.h 的抽象, 不直接调用 Windows API。

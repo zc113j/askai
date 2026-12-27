@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * dirdiff.h - 目录比对 (对应原版 子程序_目录比对工具)
  */
 #ifndef EAGENT_DIRDIFF_H

@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * cdp.c - Chrome DevTools Protocol 客户端实现
  */
 #include "cdp.h"

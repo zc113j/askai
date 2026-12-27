@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * session.c - 会话状态 + 配置持久化
  */
 #include "session.h"

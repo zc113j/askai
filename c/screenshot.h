@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * screenshot.h - 屏幕截图 (GDI + GDI+ 编码为 JPEG/PNG)
  *
  * 实现文件是 screenshot.cpp (GDI+ 只有 C++ 接口)。

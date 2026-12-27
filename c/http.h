@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * http.h - 极简 HTTP/1.1 服务器 (纯 C99, 无第三方依赖)
  *
  * 职责:

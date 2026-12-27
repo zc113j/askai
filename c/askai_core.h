@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * askai_core.h - askai C 内核公开接口
  *
  * 设计原则:

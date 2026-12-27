@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * tools.h - 工具协议 (对应原版 EAgent 的"识别头/识别尾"机制)
  *
  * 原版通过注释标记从 AI 回复文本里截取工具调用:

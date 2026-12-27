@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * askai_core.c - askai C 内核主入口
  *
  * 统一协议:

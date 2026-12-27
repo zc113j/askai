@@ -1,4 +1,5 @@
 askai · Web 版
+# Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
 ==============
 
 用纯 C 实现的 askai：C 写后端（HTTP + WebSocket + CDP 自动化），

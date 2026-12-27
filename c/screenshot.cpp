@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * screenshot.cpp - 屏幕截图实现 (GDI + GDI+ 编码 JPEG/PNG)
  *
  * 注意: GDI+ 在 Windows SDK 中只提供 C++ 接口 (命名空间 Gdiplus + 类),

@@ -1,4 +1,5 @@
 # embed_web.ps1 - 构建期工具：把 web/ 下的前端文件转成 C 字节数组
+# Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
 #
 # 用法:
 #   .\embed_web.ps1 -Out <输出.h> -Prefix askai_web -Files index.html,app.js,style.css

@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * net.h - TCP 客户端 + WebSocket 客户端 (用于连 CDP)
  *
  * 之所以单列一个文件: http.c 里的 socket 代码是"服务端"视角

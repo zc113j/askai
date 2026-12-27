@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * tools.c - 工具协议实现
  *
  * 关键约束: MARKERS 里的字符串是 AI 提示词契约, 一个字节都不能改。

@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * ws.h - WebSocket 帧编解码 (RFC 6455 子集, 纯 C99)
  *
  * 只实现 askai 需要的部分:

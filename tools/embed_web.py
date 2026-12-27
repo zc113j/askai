@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
 """构建期工具：把 web/ 下的前端文件转成 C 字节数组。
 
 用法:

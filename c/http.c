@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * http.c - 极简 HTTP/1.1 服务器实现
  *
  * 线程模型: 主线程 accept, 每个连接起一个 detached 线程处理一次请求。

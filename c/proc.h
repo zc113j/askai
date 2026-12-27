@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * proc.h - 进程执行 / shell 调用
  *
  * 这一层只负责"怎么组织命令并拿到输出", 实际的进程创建由

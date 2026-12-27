@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * askaid.c - askai 主程序 (纯 C, 无 Python 依赖)
  *
  * 职责:

@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * platform.h - 平台抽象层
  *
  * 目标: 让上层代码不直接依赖 windows.h, 由这里统一分流。

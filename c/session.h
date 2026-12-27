@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * session.h - 会话状态 + 配置持久化
  *
  * 单用户单会话。状态在浏览器断开重连后依然保留。

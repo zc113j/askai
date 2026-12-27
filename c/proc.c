@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * proc.c - shell 脚本执行
  *
  * 设计: 把"脚本"翻译成 argv, 交给 platform.c 的 ea_proc_run。

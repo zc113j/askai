@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * dirdiff.c - 目录比对 / 目录树列举 (跨平台)
  *
  * 遍历用 POSIX dirent / Windows FindFirstFile 两套实现,

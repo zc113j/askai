@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * json.c - 极简 JSON 解析/生成器实现
  */
 #include "json.h"

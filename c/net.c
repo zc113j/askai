@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * net.c - TCP 客户端 + WebSocket 客户端实现
  *
  * 用于连 CDP (Edge 的 --remote-debugging-port)。

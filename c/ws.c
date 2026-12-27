@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * ws.c - WebSocket 帧编解码实现
  *
  * 手写 SHA-1 与 Base64, 避免为了握手引入 OpenSSL 依赖。

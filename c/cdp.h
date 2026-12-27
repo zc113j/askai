@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * cdp.h - Chrome DevTools Protocol 客户端
  *
  * 职责: 用 CDP 在 DeepSeek 网页里模拟人类操作

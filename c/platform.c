@@ -1,4 +1,5 @@
 /*
+ * Copyright (C) 2026  zc113j  (GPL-3.0, see LICENSE)
  * platform.c - 平台抽象层实现
  *
  * Windows 与 Linux 的差异都收敛在这个文件里, 上层不感知。
